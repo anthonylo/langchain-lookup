@@ -82,6 +82,7 @@
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-anthropic-spring-boot-starter</artifactId>
+            <version>${spring-ai.version}</version>
         </dependency>
 
         <!-- YAML frontmatter parsing (transitively included via Spring Boot, declared explicitly) -->
