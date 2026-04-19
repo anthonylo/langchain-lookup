@@ -11,6 +11,13 @@ app:
   wiki:
     path: ${WIKI_PATH:../../../llm-wiki/wiki}
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
 langchain4j:
   embedding:
     chunk-size: 800
