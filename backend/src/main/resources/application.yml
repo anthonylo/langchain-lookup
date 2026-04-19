@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:langchain_lookup;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: claude-haiku-4-5-20251001
+
+app:
+  wiki:
+    path: ${WIKI_PATH:../../../llm-wiki/wiki}
+
+langchain4j:
+  embedding:
+    chunk-size: 800
+    chunk-overlap: 100
+    max-results: 5
+    min-score: 0.5
