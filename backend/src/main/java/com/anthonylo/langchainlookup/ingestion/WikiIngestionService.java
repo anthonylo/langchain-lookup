@@ -66,6 +66,7 @@ public class WikiIngestionService {
             return;
         }
 
+        System.out.println("Hello");
         log.info("Ingesting wiki from {}", wikiRoot.toAbsolutePath());
         int ingested = 0;
 
@@ -105,7 +106,6 @@ public class WikiIngestionService {
         articleRepository.save(article);
     }
 
-    @Transactional(readOnly = true)
     public void rebuildVectorStore() {
         List<Article> articles = articleRepository.findAll();
         InMemoryEmbeddingStore<TextSegment> newStore = new InMemoryEmbeddingStore<>();

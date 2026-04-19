@@ -3,6 +3,7 @@ package com.anthonylo.langchainlookup.article;
 import com.anthonylo.langchainlookup.article.dto.ArticleRequest;
 import com.anthonylo.langchainlookup.article.dto.ArticleResponse;
 import com.anthonylo.langchainlookup.article.dto.SearchResult;
+import com.anthonylo.langchainlookup.article.dto.StatsResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -30,6 +31,11 @@ public class ArticleController {
         if (category != null) return articleService.findByCategory(category);
         if (tag != null) return articleService.findByTag(tag);
         return articleService.findAll();
+    }
+
+    @GetMapping("/stats")
+    public StatsResponse stats() {
+        return articleService.getStats();
     }
 
     @GetMapping("/categories")

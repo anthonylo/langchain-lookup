@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -174,6 +175,23 @@ class ArticleControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].slug").value("attention-mechanism"))
                 .andExpect(jsonPath("$[0].score").value(0.95));
+    }
+
+    @Test
+    void GET_stats_returnsAggregatedCounts() throws Exception {
+        when(articleService.getStats()).thenReturn(
+                new com.anthonylo.langchainlookup.article.dto.StatsResponse(
+                        40L, 2L, 15L, Map.of("ai", 33L, "data", 7L)
+                )
+        );
+
+        mockMvc.perform(get("/api/articles/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalArticles").value(40))
+                .andExpect(jsonPath("$.totalCategories").value(2))
+                .andExpect(jsonPath("$.totalTags").value(15))
+                .andExpect(jsonPath("$.articlesByCategory.ai").value(33))
+                .andExpect(jsonPath("$.articlesByCategory.data").value(7));
     }
 
     @Test

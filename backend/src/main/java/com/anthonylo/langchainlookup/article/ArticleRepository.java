@@ -18,4 +18,7 @@ public interface ArticleRepository extends JpaRepository<Article, String> {
 
     @Query("SELECT DISTINCT t FROM Article a JOIN a.tags t ORDER BY t")
     List<String> findDistinctTags();
+
+    @Query("SELECT a.category, COUNT(a) FROM Article a GROUP BY a.category ORDER BY a.category")
+    List<Object[]> countByCategory();
 }

@@ -204,6 +204,24 @@ class ArticleServiceTest {
         assertThat(service.findAllTags()).containsExactly("nlp", "transformers");
     }
 
+    @Test
+    void getStats_returnsAggregatedCounts() {
+        when(repository.count()).thenReturn(5L);
+        when(repository.findDistinctTags()).thenReturn(List.of("nlp", "transformers", "attention"));
+        when(repository.countByCategory()).thenReturn(List.of(
+                new Object[]{"ai", 3L},
+                new Object[]{"data", 2L}
+        ));
+
+        var stats = service.getStats();
+
+        assertThat(stats.totalArticles()).isEqualTo(5L);
+        assertThat(stats.totalCategories()).isEqualTo(2L);
+        assertThat(stats.totalTags()).isEqualTo(3L);
+        assertThat(stats.articlesByCategory()).containsEntry("ai", 3L);
+        assertThat(stats.articlesByCategory()).containsEntry("data", 2L);
+    }
+
     private Article buildArticle(String slug, String category) {
         Article a = new Article();
         a.setSlug(slug);
